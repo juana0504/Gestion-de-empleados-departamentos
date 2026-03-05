@@ -32,9 +32,14 @@
             <td>{{$empleado->cargo}}</td>
             <td>{{$empleado->salario}}</td>
             <td>
-                <a href="#" class="btn btn-primary">Ver</a>
-                <a href="#" class="btn btn-warning">Editar</a>
-                <a href="#" class="btn btn-danger">Eliminar</a>
+                <a href="/empleados/show/{{$empleado->id}}" class="btn btn-primary">Ver</a>
+                <a href="/empleados/edit/{{$empleado->id}}" class="btn btn-warning">Editar</a>
+                <form action="/empleados/delete/{{$empleado->id}}" method="POST" style="display:inline-block;">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-danger">Eliminar</button>
+                </form>
+                
             </td>
         </tr>
         @endforeach

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Empleados;
+use App\Models\Departamentos;
 use Illuminate\Http\Request;
 
 class EmpleadosController extends Controller
@@ -21,8 +22,8 @@ class EmpleadosController extends Controller
      */
     public function create()
     {
-        $empleados = Empleados::all();
-        return view('empleados.create', compact('empleados'));
+        $departamentos = Departamentos::all();
+        return view('empleados.create', compact('departamentos'));
     }
 
     /**
@@ -30,7 +31,20 @@ class EmpleadosController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'nombre'       => 'required',
+            'apellido'     => 'required',
+            'correo'       => 'required|email',
+            'telefono'     => 'required',
+            'departamento_id' => 'required|exists:departamentos,id',
+            'cargo'        => 'required',
+            'salario'      => 'required|numeric',
+        ]);
+
+        Empleados::create($request->all());
+        
+        return redirect('/empleados')
+            ->with('success', 'Empleado creado correctamente');
     }
 
     /**
@@ -38,7 +52,7 @@ class EmpleadosController extends Controller
      */
     public function show(Empleados $empleados)
     {
-        //
+        return view('empleados.show', compact('empleados'));
     }
 
     /**
@@ -46,7 +60,8 @@ class EmpleadosController extends Controller
      */
     public function edit(Empleados $empleados)
     {
-        //
+        $departamentos = Departamentos::all();
+        return view('empleados.edit', compact('departamentos', 'empleados'));
     }
 
     /**
@@ -54,7 +69,20 @@ class EmpleadosController extends Controller
      */
     public function update(Request $request, Empleados $empleados)
     {
-        //
+        $request->validate([
+            'nombre'       => 'required',
+            'apellido'     => 'required',
+            'correo'       => 'required|email',
+            'telefono'     => 'required',
+            'departamento_id' => 'required|exists:departamentos,id',
+            'cargo'        => 'required',
+            'salario'      => 'required|numeric',
+        ]);
+
+        $empleados->update($request->all());
+        
+        return redirect('/empleados')
+            ->with('success', 'Empleado actualizado correctamente');
     }
 
     /**
@@ -62,6 +90,9 @@ class EmpleadosController extends Controller
      */
     public function destroy(Empleados $empleados)
     {
-        //
+        $empleados->delete();
+
+        return redirect('/empleados')
+            ->with('success', 'Empleado eliminado correctamente');
     }
 }
